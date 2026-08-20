@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unijapak, proizvodnja i pakovanje prehrambenih proizvoda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #EFE9DE; color: #2A2622; font-family: Manrope, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: #C8102E; text-decoration: none; }
+  a:hover { color: #2A2622; }
+  h1, h2, h3, h4 { font-family: Newsreader, Georgia, serif; font-weight: 500; letter-spacing: -0.015em; margin: 0; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  input, select, textarea { font-family: Manrope, sans-serif; }
+  [data-newmodal="false"] { display: none !important; }
+  @media (max-width: 900px) {
+    [data-shell] { border-radius: 0 !important; }
+    [data-pad] { padding-left: 20px !important; padding-right: 20px !important; }
+    header { flex-wrap: wrap; gap: 12px !important; }
+    header nav { order: 3; width: 100%; flex-direction: column; align-items: stretch !important; gap: 0 !important; }
+    header nav[data-open="false"] { display: none !important; }
+    header nav a { padding: 13px 4px; border-bottom: 1px solid #E4DBCC; }
+    [data-burger] { display: flex !important; margin-left: auto; }
+    header > a[data-cta] { display: none !important; }
+    [data-cols] { grid-template-columns: 1fr !important; }
+    [data-cols-2] { grid-template-columns: 1fr 1fr !important; }
+    [data-row] { flex-direction: column !important; align-items: flex-start !important; }
+    section { padding-top: 56px !important; padding-bottom: 56px !important; }
+    h1 { font-size: 40px !important; }
+    #hero { padding-top: 36px !important; }
+    h2 { font-size: 28px !important; }
+    [data-hero-img] { height: 300px !important; border-radius: 160px 160px 24px 24px !important; }
+    [data-cta-row] a { width: 100%; text-align: center; }
+    [data-newtab] { padding: 16px 9px !important; }
+    [data-newmodal] > div { grid-template-columns: 1fr !important; }
+  }
+  @media (max-width: 560px) {
+    [data-cols-2] { grid-template-columns: 1fr !important; }
+    h1 { font-size: 34px !important; }
+  }
+</style>
+</helmet>
+
+<div data-shell="true" style="max-width: 1360px; margin: 0 auto; background: #FBF7F0; border-radius: 0 0 36px 36px; overflow: hidden;">
+
+  <div data-pad="true" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 10px 40px; background: #2A2622; color: #C9BFB1; font-size: 12px; letter-spacing: 0.04em;">
+    <span>Proizvodnja i pakovanje prehrambenih proizvoda od 1990.</span>
+    <span style="display: flex; align-items: center; gap: 18px;">
+      <a href="tel:+38118236367" style="color: #FBF7F0;" style-hover="color: #F2A0AB;">+381 18 236 367</a>
+      <span style="opacity: 0.4;">/</span>
+      <span>Niš, 8-16h</span>
+    </span>
+  </div>
+
+  <header data-pad="true" style="position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 16px 40px; background: rgba(251,247,240,0.92); backdrop-filter: blur(12px);">
+    <a href="#hero" style="display: flex; align-items: center;"><img src="assets/unijapak-logo.png" alt="Unijapak" style="height: 42px; width: auto; display: block;"></a>
+    <button data-burger="true" type="button" onClick="{{ toggleMenu }}" aria-label="Meni" style="display: none; flex-direction: column; align-items: center; justify-content: center; gap: 5px; width: 44px; height: 44px; background: #F2EBE0; border: none; border-radius: 999px; cursor: pointer;">
+      <span style="width: 17px; height: 1.5px; background: #2A2622; display: block;"></span>
+      <span style="width: 17px; height: 1.5px; background: #2A2622; display: block;"></span>
+      <span style="width: 17px; height: 1.5px; background: #2A2622; display: block;"></span>
+    </button>
+    <nav data-open="{{ menuOpen }}" style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600;">
+      <a onClick="{{ closeMenu }}" href="#o-nama" style="padding: 9px 16px; border-radius: 999px; color: #2A2622;" style-hover="background: #F2EBE0;">O nama</a>
+      <a onClick="{{ closeMenu }}" href="#asortiman" style="padding: 9px 16px; border-radius: 999px; color: #2A2622;" style-hover="background: #F2EBE0;">Asortiman</a>
+      <a onClick="{{ closeMenu }}" href="#novo" style="padding: 9px 16px; border-radius: 999px; color: #2A2622;" style-hover="background: #F2EBE0;">Novo</a>
+      <a onClick="{{ closeMenu }}" href="#saradnja" style="padding: 9px 16px; border-radius: 999px; color: #2A2622;" style-hover="background: #F2EBE0;">Saradnja</a>
+      <a onClick="{{ closeMenu }}" href="https://unijapak.rs/New/wp-content/uploads/2026/05/Katalog-Unijapak-2026.pdf" target="_blank" style="padding: 9px 16px; border-radius: 999px; color: #2A2622;" style-hover="background: #F2EBE0;">Katalog</a>
+    </nav>
+    <a data-cta="true" href="#upit" style="padding: 13px 24px; background: #C8102E; color: #FBF7F0; border-radius: 999px; font-size: 13.5px; font-weight: 700;" style-hover="background: #2A2622;">Zatražite ponudu</a>
+  </header>
+
+  <button data-newtab="true" type="button" onClick="{{ openNew }}" style="position: fixed; right: 0; top: 50%; transform: translateY(-50%); max-height: 88vh; z-index: 60; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 22px 12px; background: #2A2622; color: #FBF7F0; border: none; border-radius: 999px 0 0 999px; box-shadow: -8px 10px 30px rgba(42,38,34,0.18); cursor: pointer;" style-hover="background: #C8102E;">
+    <span style="width: 7px; height: 7px; border-radius: 50%; background: #F2A0AB;"></span>
+    <span style="writing-mode: vertical-rl; font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;">Novi proizvodi</span>
+  </button>
+
+  <div data-newmodal="{{ newOpen }}" onClick="{{ closeNew }}" style="position: fixed; inset: 0; z-index: 70; display: flex; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 28px; background: rgba(42,38,34,0.62); backdrop-filter: blur(6px);">
+    <div style="position: relative; width: 100%; max-width: 940px; margin: auto; max-height: calc(100vh - 56px); overflow-y: auto; background: #FBF7F0; border-radius: 28px; box-shadow: 0 40px 100px rgba(42,38,34,0.35); display: grid; grid-template-columns: 1fr 1fr;">
+      <button type="button" onClick="{{ closeNew }}" aria-label="Zatvori" style="position: absolute; top: 16px; right: 18px; width: 38px; height: 38px; background: #F2EBE0; border: none; border-radius: 999px; color: #2A2622; font-size: 18px; line-height: 1; cursor: pointer;" style-hover="background: #E4DBCC;">×</button>
+      <div style="padding: 46px 36px;">
+        <div style="display: inline-flex; align-items: center; gap: 8px; padding: 7px 15px; border-radius: 999px; background: #F2EBE0; font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #C8102E; margin-bottom: 18px;">Novo u asortimanu</div>
+        <h2 style="font-size: 36px; line-height: 1.06; margin-bottom: 14px;">Ovsena čaša Instant</h2>
+        <p style="font-size: 16px; line-height: 1.65; color: #6F665C; margin: 0 0 24px;">Instant ovsena kaša u čaši, gotova za jedan minut, bez kuvanja. Dva ukusa, pakovanje 60 g.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px;">
+          <span style="padding: 8px 15px; border-radius: 999px; background: #F2EBE0; font-size: 12.5px; font-weight: 600;">Čokolada</span>
+          <span style="padding: 8px 15px; border-radius: 999px; background: #F2EBE0; font-size: 12.5px; font-weight: 600;">Šumsko voće</span>
+          <span style="padding: 8px 15px; border-radius: 999px; background: #F2EBE0; font-size: 12.5px; font-weight: 600;">Posno</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <a href="#upit" onClick="{{ closeNew }}" style="padding: 14px 26px; background: #C8102E; color: #FBF7F0; border-radius: 999px; font-size: 14px; font-weight: 700;" style-hover="background: #2A2622;">Zatražite ponudu</a>
+          <a href="#novo" onClick="{{ closeNew }}" style="padding: 14px 26px; border: 1.5px solid #E4DBCC; color: #2A2622; border-radius: 999px; font-size: 14px; font-weight: 700;" style-hover="background: #F2EBE0;">Više o proizvodu</a>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 26px; background: #F2EBE0;">
+        <div style="background: #FBF7F0; border-radius: 20px; padding: 16px; display: grid; gap: 8px; align-content: start;">
+          <img src="https://unijapak.rs/New/wp-content/uploads/2026/05/instant-ovsena-cokolada.jpg" alt="Instant ovsena kaša čokolada u čaši 60 g" style="width: 100%; aspect-ratio: 1; object-fit: contain; display: block; border-radius: 14px;">
+          <div style="font-size: 13.5px; font-weight: 700; line-height: 1.3;">Čokolada</div>
+          <div style="font-size: 12px; color: #6F665C;">60 g</div>
+        </div>
+        <div style="background: #FBF7F0; border-radius: 20px; padding: 16px; display: grid; gap: 8px; align-content: start;">
+          <img src="https://unijapak.rs/New/wp-content/uploads/2026/05/instant-ovsena-sumsko-voce.jpg" alt="Instant ovsena kaša šumsko voće u čaši 60 g" style="width: 100%; aspect-ratio: 1; object-fit: contain; display: block; border-radius: 14px;">
+          <div style="font-size: 13.5px; font-weight: 700; line-height: 1.3;">Šumsko voće</div>
+          <div style="font-size: 12px; color: #6F665C;">60 g</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="hero" data-pad="true" data-screen-label="Hero" style="padding: 56px 40px 64px;">
+    <div style="display: grid; justify-items: center; text-align: center; padding: 26px 0 8px;">
+      <div style="display: inline-flex; align-items: center; gap: 9px; padding: 8px 16px; border-radius: 999px; background: #F2EBE0; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #6F665C; margin-bottom: 30px;">
+        <span style="width: 6px; height: 6px; border-radius: 50%; background: #C8102E;"></span>
+        Od 1990, Niš, Srbija
+      </div>
+      <h1 style="font-size: 86px; line-height: 0.98; max-width: 17ch; margin-bottom: 26px;">Prehrambeni proizvodi za <span style="color: #C8102E;">pouzdanu</span> poslovnu saradnju</h1>
+      <p style="font-size: 19px; line-height: 1.65; color: #6F665C; max-width: 620px; margin: 0 0 34px;">Začini, supe, čajevi, praškasti i mlinski proizvodi. Preko 150 asortimanskih proizvoda iz sopstvene proizvodnje, za trgovinu, distribuciju i HoReCa sektor.</p>
+      <div data-cta-row="true" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
+        <a href="#asortiman" style="display: flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 30px; background: #C8102E; color: #FBF7F0; border-radius: 999px; font-size: 15px; font-weight: 700;" style-hover="background: #2A2622;">Pogledajte proizvode</a>
+        <a href="#upit" style="display: flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 30px; background: #F2EBE0; color: #2A2622; border-radius: 999px; font-size: 15px; font-weight: 700;" style-hover="background: #E4DBCC;">Zatražite ponudu</a>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 34px;">
+        <span style="padding: 9px 17px; border-radius: 999px; background: #F7F2E9; font-size: 13px; font-weight: 600; color: #4A443D;">Supe</span>
+        <span style="padding: 9px 17px; border-radius: 999px; background: #F7F2E9; font-size: 13px; font-weight: 600; color: #4A443D;">Začini</span>
+        <span style="padding: 9px 17px; border-radius: 999px; background: #F7F2E9; font-size: 13px; font-weight: 600; color: #4A443D;">Čajevi</span>
+        <span style="padding: 9px 17px; border-radius: 999px; background: #F7F2E9; font-size: 13px; font-weight: 600; color: #4A443D;">Praškasti proizvodi</span>
+        <span style="padding: 9px 17px; border-radius: 999px; background: #F7F2E9; font-size: 13px; font-weight: 600; color: #4A443D;">Instant u čaši</span>
+        <span style="padding: 9px 17px; border-radius: 999px; background: #F7F2E9; font-size: 13px; font-weight: 600; color: #4A443D;">Mlinski proizvodi</span>
+        <span style="padding: 9px 17px; border-radius: 999px; background: #F7F2E9; font-size: 13px; font-weight: 600; color: #4A443D;">Voće i povrće</span>
+        <span style="padding: 9px 17px; border-radius: 999px; background: #F7F2E9; font-size: 13px; font-weight: 600; color: #4A443D;">Šlagovi i pudinzi</span>
+        <span style="padding: 9px 17px; border-radius: 999px; background: #F7F2E9; font-size: 13px; font-weight: 600; color: #4A443D;">Apetisani</span>
+      </div>
+    </div>
+
+    <div data-cols-2="true" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 52px;">
+      <div style="background: #F2EBE0; border-radius: 26px; padding: 34px 30px; text-align: center;">
+        <div style="font-family: Newsreader, Georgia, serif; font-size: 44px; line-height: 1; white-space: nowrap;">1990.</div>
+        <div style="font-size: 13.5px; font-weight: 600; color: #6F665C; margin-top: 8px;">osnovano u Nišu</div>
+      </div>
+      <div style="background: #F2EBE0; border-radius: 26px; padding: 34px 30px; text-align: center;">
+        <div style="font-family: Newsreader, Georgia, serif; font-size: 44px; line-height: 1;">150+</div>
+        <div style="font-size: 13.5px; font-weight: 600; color: #6F665C; margin-top: 8px;">proizvoda</div>
+      </div>
+      <div style="background: #F2EBE0; border-radius: 26px; padding: 34px 30px; text-align: center;">
+        <div style="font-family: Newsreader, Georgia, serif; font-size: 44px; line-height: 1; white-space: nowrap;">3.000 m²</div>
+        <div style="font-size: 13.5px; font-weight: 600; color: #6F665C; margin-top: 8px;">proizvodni pogon</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="o-nama" data-pad="true" data-screen-label="O nama" style="padding: 72px 40px;">
+    <div data-cols="true" style="display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 48px; align-items: start;">
+      <div>
+        <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #C8102E; margin-bottom: 16px;">01 / O kompaniji</div>
+        <h2 style="font-size: 38px; line-height: 1.08;">Vaš partner u proizvodnji i pakovanju prehrambenih proizvoda</h2>
+      </div>
+      <div style="background: #F2EBE0; border-radius: 28px; padding: 34px 36px;">
+        <p style="font-size: 16.5px; line-height: 1.7; color: #4A443D; margin: 0 0 16px;">Privredno društvo „UNIJAPAK“ d.o.o. Niš osnovano je 1990. godine, sa 100% učešća domaćeg privatnog kapitala u strukturi vlasništva. Prvi proizvod bio je konzumni šećer za potrebe ugostiteljstva i hotelijerstva.</p>
+        <p style="font-size: 16.5px; line-height: 1.7; color: #4A443D; margin: 0 0 16px;">Vremenom se proizvodni program umnogome proširio, tako da danas proizvodimo preko 150 različitih asortimanskih proizvoda koje plasiramo na domaće i strano tržište. O kvalitetu i prepoznatljivosti proizvoda brine tim stručnog osoblja koji prati i primenjuje savremene zahteve tržišta.</p>
+        <p style="font-size: 16.5px; line-height: 1.7; color: #4A443D; margin: 0;">Osnovna delatnost društva je proizvodnja i pakovanje prehrambenih proizvoda.</p>
+      </div>
+    </div>
+
+    <div data-cols="true" style="display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 48px; margin-top: 44px;">
+      <h3 style="font-size: 24px;">Nagrade i priznanja</h3>
+      <div style="display: grid; gap: 10px;">
+        <div style="display: flex; gap: 18px; padding: 16px 20px; background: #F7F2E9; border-radius: 18px;"><span style="font-weight: 700; color: #C8102E; min-width: 46px;">1998</span><span style="font-size: 15px; line-height: 1.55; color: #4A443D;">Šampion kvaliteta u grupi začina, Novosadski poljoprivredni sajam</span></div>
+        <div style="display: flex; gap: 18px; padding: 16px 20px; background: #F7F2E9; border-radius: 18px;"><span style="font-weight: 700; color: #C8102E; min-width: 46px;">2007</span><span style="font-size: 15px; line-height: 1.55; color: #4A443D;">Diploma sa velikom zlatnom medaljom za Rtanjski čaj; velika zlatna medalja za čajeve Žalfija, Kantarion, Beli slez i Kamilica cvet; diploma sa peharom Novosadskog sajma za kvalitet čajeva</span></div>
+        <div style="display: flex; gap: 18px; padding: 16px 20px; background: #F7F2E9; border-radius: 18px;"><span style="font-weight: 700; color: #C8102E; min-width: 46px;">2016</span><span style="font-size: 15px; line-height: 1.55; color: #4A443D;">Najbolji dobavljač godine, kompanija Gomex</span></div>
+        <div style="font-size: 15px; font-style: italic; color: #6F665C; padding: 4px 20px;">Ipak, najveće nam je priznanje dugogodišnje poverenje naših potrošača.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="asortiman" data-pad="true" data-screen-label="Asortiman" style="padding: 72px 40px;">
+    <div data-row="true" style="display: flex; align-items: end; justify-content: space-between; gap: 36px; margin-bottom: 34px;">
+      <div>
+        <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #C8102E; margin-bottom: 16px;">02 / Asortiman</div>
+        <h2 style="font-size: 38px; line-height: 1.08;">Naš asortiman</h2>
+      </div>
+      <p style="font-size: 15.5px; color: #6F665C; max-width: 400px; margin: 0;">Devet kategorija, 122 artikla u online katalogu. Kategorije vode na postojeće strane sajta.</p>
+    </div>
+
+    <div data-cols-2="true" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;">
+      <a href="https://unijapak.rs/New/product-category/supe/" style="display: grid; gap: 10px; padding: 28px 26px; background: #F2EBE0; border-radius: 24px; text-align: center; justify-items: center;" style-hover="background: #E9DFCF;">
+        <svg viewBox="0 0 100 100" style="width: 28px; height: 28px;" fill="none" stroke="#C8102E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 46 H84 C84 68 69 82 50 82 C31 82 16 68 16 46 Z"></path><path d="M12 46 H88"></path><path d="M40 34 C46 28 40 23 44 16"></path><path d="M58 34 C64 28 58 23 62 16"></path></svg>
+        <h3 style="font-size: 19px; color: #2A2622;">Supe</h3>
+        <div style="font-size: 12.5px; color: #6F665C;">8 artikala, Classic i Premium</div>
+        <p style="font-size: 14px; line-height: 1.6; color: #4A443D; margin: 0;">Goveđa, kokošja, posna, supa od povrća i krem supa od pečuraka, pakovanja 40 do 60 g.</p>
+      </a>
+      <a href="https://unijapak.rs/New/product-category/dodatk-jelima-i-zacini/" style="display: grid; gap: 10px; padding: 28px 26px; background: #F2EBE0; border-radius: 24px; text-align: center; justify-items: center;" style-hover="background: #E9DFCF;">
+        <svg viewBox="0 0 100 100" style="width: 28px; height: 28px;" fill="none" stroke="#C8102E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M30 30 H70 V82 C70 86 67 89 63 89 H37 C33 89 30 86 30 82 Z"></path><path d="M36 22 H64 V30 H36 Z"></path><circle cx="43" cy="52" r="1.8"></circle><circle cx="56" cy="60" r="1.8"></circle><circle cx="48" cy="70" r="1.8"></circle></svg>
+        <h3 style="font-size: 19px; color: #2A2622;">Dodaci jelima i začini</h3>
+        <div style="font-size: 12.5px; color: #6F665C;">Kategorija sa sajta</div>
+        <p style="font-size: 13px; line-height: 1.5; color: #6F665C; margin: 0; padding: 10px 12px; border: 1px dashed #CFC3AE; border-radius: 14px;">PLACEHOLDER: 1 rečenica opisa kategorije (vrste začina i dodataka, tipovi pakovanja).</p>
+      </a>
+      <a href="https://unijapak.rs/New/product-category/cajevi/" style="display: grid; gap: 10px; padding: 28px 26px; background: #F2EBE0; border-radius: 24px; text-align: center; justify-items: center;" style-hover="background: #E9DFCF;">
+        <svg viewBox="0 0 100 100" style="width: 28px; height: 28px;" fill="none" stroke="#C8102E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M24 42 H70 V60 C70 76 58 86 47 86 C36 86 24 76 24 60 Z"></path><path d="M70 49 C83 49 85 66 70 68"></path><path d="M14 92 H80"></path><path d="M40 32 C46 26 40 21 44 14"></path><path d="M58 32 C64 26 58 21 62 14"></path></svg>
+        <h3 style="font-size: 19px; color: #2A2622;">Čajevi</h3>
+        <div style="font-size: 12.5px; color: #6F665C;">Nagrađivana linija, 2007</div>
+        <p style="font-size: 14px; line-height: 1.6; color: #4A443D; margin: 0;">Rtanjski, kamilica, kantarion, nana, kopriva, šipurak, hibiskus, brusnica, voćni, 18 do 40 g.</p>
+      </a>
+      <a href="https://unijapak.rs/New/product-category/praskasti-proizvodi/" style="display: grid; gap: 10px; padding: 28px 26px; background: #F2EBE0; border-radius: 24px; text-align: center; justify-items: center;" style-hover="background: #E9DFCF;">
+        <svg viewBox="0 0 100 100" style="width: 28px; height: 28px;" fill="none" stroke="#C8102E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M34 38 H66 V84 C66 87 63 90 60 90 H40 C37 90 34 87 34 84 Z"></path><path d="M38 38 C38 26 44 18 50 18 C56 18 62 26 62 38"></path><path d="M44 28 H56"></path><path d="M40 58 H60"></path></svg>
+        <h3 style="font-size: 19px; color: #2A2622;">Praškasti proizvodi</h3>
+        <div style="font-size: 12.5px; color: #6F665C;">Kategorija sa sajta</div>
+        <p style="font-size: 14px; line-height: 1.6; color: #4A443D; margin: 0;">Biber crni mleveni i u zrnu, pakovanja 5 g, 10 g i 50 g, i ostali praškasti proizvodi.</p>
+      </a>
+      <a href="https://unijapak.rs/New/product-category/instant-proizvodi-u-casi/" style="display: grid; gap: 10px; padding: 28px 26px; background: #F2EBE0; border-radius: 24px; text-align: center; justify-items: center;" style-hover="background: #E9DFCF;">
+        <svg viewBox="0 0 100 100" style="width: 28px; height: 28px;" fill="none" stroke="#C8102E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M30 38 H70 L64 86 C64 88 62 90 60 90 H40 C38 90 36 88 36 86 Z"></path><path d="M26 30 H74 V38 H26 Z"></path><path d="M46 20 C52 15 46 12 50 8"></path></svg>
+        <h3 style="font-size: 19px; color: #2A2622;">Instant proizvodi u čaši</h3>
+        <div style="font-size: 12.5px; color: #6F665C;">Ovsene pahuljice, rižoto, paste, palenta</div>
+        <p style="font-size: 14px; line-height: 1.6; color: #4A443D; margin: 0;">Instant obroci u čaši, spremni za jedan minut, uključujući novu Ovsenu čašu.</p>
+      </a>
+      <a href="https://unijapak.rs/New/product-category/mlinski-proizvodi/" style="display: grid; gap: 10px; padding: 28px 26px; background: #F2EBE0; border-radius: 24px; text-align: center; justify-items: center;" style-hover="background: #E9DFCF;">
+        <svg viewBox="0 0 100 100" style="width: 28px; height: 28px;" fill="none" stroke="#C8102E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M50 92 V26"></path><path d="M50 26 C41 33 41 43 50 49 C59 43 59 33 50 26 Z"></path><path d="M50 46 C41 53 41 63 50 69 C59 63 59 53 50 46 Z"></path><path d="M50 66 C43 72 43 80 50 85 C57 80 57 72 50 66 Z"></path></svg>
+        <h3 style="font-size: 19px; color: #2A2622;">Mlinski proizvodi</h3>
+        <div style="font-size: 12.5px; color: #6F665C;">Kategorija sa sajta</div>
+        <p style="font-size: 13px; line-height: 1.5; color: #6F665C; margin: 0; padding: 10px 12px; border: 1px dashed #CFC3AE; border-radius: 14px;">PLACEHOLDER: 1 rečenica opisa (vrste mlinskih proizvoda, gramaže).</p>
+      </a>
+      <a href="https://unijapak.rs/New/product-category/proizvodi-od-voca-i-povrca/" style="display: grid; gap: 10px; padding: 28px 26px; background: #F2EBE0; border-radius: 24px; text-align: center; justify-items: center;" style-hover="background: #E9DFCF;">
+        <svg viewBox="0 0 100 100" style="width: 28px; height: 28px;" fill="none" stroke="#C8102E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M50 32 C36 26 22 36 22 54 C22 74 38 90 50 90 C62 90 78 74 78 54 C78 36 64 26 50 32 Z"></path><path d="M50 32 V18"></path><path d="M50 22 C58 14 70 14 74 12 C74 22 64 28 54 26"></path></svg>
+        <h3 style="font-size: 19px; color: #2A2622;">Proizvodi od voća i povrća</h3>
+        <div style="font-size: 12.5px; color: #6F665C;">Kategorija sa sajta</div>
+        <p style="font-size: 13px; line-height: 1.5; color: #6F665C; margin: 0; padding: 10px 12px; border: 1px dashed #CFC3AE; border-radius: 14px;">PLACEHOLDER: 1 rečenica opisa kategorije.</p>
+      </a>
+      <a href="https://unijapak.rs/New/product-category/slagovi-i-pudinzi/" style="display: grid; gap: 10px; padding: 28px 26px; background: #F2EBE0; border-radius: 24px; text-align: center; justify-items: center;" style-hover="background: #E9DFCF;">
+        <svg viewBox="0 0 100 100" style="width: 28px; height: 28px;" fill="none" stroke="#C8102E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M32 52 H68 L62 88 H38 Z"></path><path d="M34 52 C34 40 41 32 50 32 C59 32 66 40 66 52"></path><path d="M42 34 C46 26 54 26 58 32"></path><path d="M50 24 V16"></path></svg>
+        <h3 style="font-size: 19px; color: #2A2622;">Šlagovi i pudinzi</h3>
+        <div style="font-size: 12.5px; color: #6F665C;">Kategorija sa sajta</div>
+        <p style="font-size: 13px; line-height: 1.5; color: #6F665C; margin: 0; padding: 10px 12px; border: 1px dashed #CFC3AE; border-radius: 14px;">PLACEHOLDER: 1 rečenica opisa (ukusi, gramaže, namena).</p>
+      </a>
+      <a href="https://unijapak.rs/New/product-category/apetisani/" style="display: grid; gap: 10px; padding: 28px 26px; background: #F2EBE0; border-radius: 24px; text-align: center; justify-items: center;" style-hover="background: #E9DFCF;">
+        <svg viewBox="0 0 100 100" style="width: 28px; height: 28px;" fill="none" stroke="#C8102E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M50 54 V90"></path><path d="M50 54 C38 54 30 44 30 32 C30 20 38 12 50 12 C62 12 70 20 70 32 C70 44 62 54 50 54 Z"></path><path d="M40 30 H60"></path></svg>
+        <h3 style="font-size: 19px; color: #2A2622;">Apetisani</h3>
+        <div style="font-size: 12.5px; color: #6F665C;">Kategorija sa sajta</div>
+        <p style="font-size: 13px; line-height: 1.5; color: #6F665C; margin: 0; padding: 10px 12px; border: 1px dashed #CFC3AE; border-radius: 14px;">PLACEHOLDER: 1 rečenica opisa kategorije.</p>
+      </a>
+    </div>
+
+    <div data-cta-row="true" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px;">
+      <a href="https://unijapak.rs/New/shop/" style="display: flex; align-items: center; min-height: 54px; padding: 0 30px; background: #2A2622; color: #FBF7F0; border-radius: 999px; font-size: 15px; font-weight: 700;" style-hover="background: #C8102E;">Kompletan asortiman</a>
+      <a href="https://unijapak.rs/New/wp-content/uploads/2026/05/Katalog-Unijapak-2026.pdf" target="_blank" style="display: flex; align-items: center; min-height: 54px; padding: 0 30px; background: #F2EBE0; color: #2A2622; border-radius: 999px; font-size: 15px; font-weight: 700;" style-hover="background: #E4DBCC;">Katalog 2026 (PDF)</a>
+    </div>
+  </section>
+
+  <section id="novo" data-pad="true" data-screen-label="Novo" style="padding: 24px 40px 72px;">
+    <div data-cols="true" style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; background: #2A2622; color: #FBF7F0; border-radius: 32px; padding: 44px;">
+      <div>
+        <div style="display: inline-flex; align-items: center; gap: 9px; padding: 8px 16px; border-radius: 999px; background: rgba(251,247,240,0.12); font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 20px;">
+          <span style="width: 6px; height: 6px; border-radius: 50%; background: #F2A0AB;"></span> Novo u asortimanu
+        </div>
+        <h2 style="font-size: 40px; line-height: 1.05; margin-bottom: 16px;">Ovsena čaša Instant</h2>
+        <p style="font-size: 17px; line-height: 1.65; color: rgba(251,247,240,0.78); max-width: 460px; margin: 0 0 24px;">Instant ovsena kaša u čaši, gotova za jedan minut, bez kuvanja. Dostupna u dva ukusa, pakovanje 60 g.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px;">
+          <span style="padding: 8px 15px; border-radius: 999px; background: rgba(251,247,240,0.12); font-size: 12.5px; font-weight: 600;">Čokolada</span>
+          <span style="padding: 8px 15px; border-radius: 999px; background: rgba(251,247,240,0.12); font-size: 12.5px; font-weight: 600;">Šumsko voće</span>
+          <span style="padding: 8px 15px; border-radius: 999px; background: rgba(251,247,240,0.12); font-size: 12.5px; font-weight: 600;">Posno</span>
+        </div>
+        <a href="#upit" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: #C8102E; color: #FBF7F0; border-radius: 999px; font-size: 15px; font-weight: 700;" style-hover="background: #FBF7F0; color: #2A2622;">Zatražite ponudu</a>
+      </div>
+      <div data-cols-2="true" style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+        <div style="background: #FBF7F0; border-radius: 24px; padding: 18px; display: grid; gap: 8px; align-content: start;">
+          <img src="https://unijapak.rs/New/wp-content/uploads/2026/05/instant-ovsena-cokolada.jpg" alt="Instant ovsena kaša čokolada u čaši 60 g" style="width: 100%; aspect-ratio: 1; object-fit: contain; display: block; border-radius: 16px;">
+          <div style="font-size: 14px; font-weight: 700; color: #2A2622; line-height: 1.3;">Čokolada</div>
+          <div style="font-size: 12.5px; color: #6F665C;">60 g</div>
+        </div>
+        <div style="background: #FBF7F0; border-radius: 24px; padding: 18px; display: grid; gap: 8px; align-content: start;">
+          <img src="https://unijapak.rs/New/wp-content/uploads/2026/05/instant-ovsena-sumsko-voce.jpg" alt="Instant ovsena kaša šumsko voće u čaši 60 g" style="width: 100%; aspect-ratio: 1; object-fit: contain; display: block; border-radius: 16px;">
+          <div style="font-size: 14px; font-weight: 700; color: #2A2622; line-height: 1.3;">Šumsko voće</div>
+          <div style="font-size: 12.5px; color: #6F665C;">60 g</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proizvodi" data-pad="true" data-screen-label="Istaknuti proizvodi" style="padding: 0 40px 72px;">
+    <div data-row="true" style="display: flex; align-items: end; justify-content: space-between; gap: 36px; margin-bottom: 30px;">
+      <div>
+        <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #C8102E; margin-bottom: 16px;">03 / Izdvojeno</div>
+        <h2 style="font-size: 38px; line-height: 1.08;">Izdvojeno iz asortimana</h2>
+      </div>
+      <p style="font-size: 15.5px; color: #6F665C; max-width: 360px; margin: 0;">Bez cena. Upit se šalje sa unapred izabranim proizvodom.</p>
+    </div>
+    <div data-cols-2="true" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;">
+      <div style="background: #F2EBE0; border-radius: 26px; padding: 16px; display: flex; flex-direction: column; gap: 12px;">
+        <img src="https://unijapak.rs/New/wp-content/uploads/2024/05/UNIJAPAK_Krem-supa-od-pecuraka_PREMIUM_Mockup-scaled.jpg" alt="Supa od pečuraka Premium 60 g" style="width: 100%; height: 200px; object-fit: cover; border-radius: 20px; display: block;">
+        <div style="display: grid; gap: 6px; padding: 0 8px;">
+          <div style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #6F665C;">Supe, Premium</div>
+          <h3 style="font-size: 18px;">Supa od pečuraka</h3>
+          <div style="font-size: 13.5px; font-weight: 600; color: #4A443D;">Pakovanje: 60 g</div>
+        </div>
+        <a href="#upit" style="margin-top: auto; padding: 13px; text-align: center; background: #2A2622; color: #FBF7F0; border-radius: 999px; font-size: 13.5px; font-weight: 700;" style-hover="background: #C8102E;">Pošaljite upit</a>
+      </div>
+      <div style="background: #F2EBE0; border-radius: 26px; padding: 16px; display: flex; flex-direction: column; gap: 12px;">
+        <img src="https://unijapak.rs/New/wp-content/uploads/2021/07/UNIJAPAK_Kokosija-supa_PREMIUM_Mockup_10-scaled.jpg" alt="Kokošja supa Premium 54 g" style="width: 100%; height: 200px; object-fit: cover; border-radius: 20px; display: block;">
+        <div style="display: grid; gap: 6px; padding: 0 8px;">
+          <div style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #6F665C;">Supe, Premium</div>
+          <h3 style="font-size: 18px;">Kokošja supa</h3>
+          <div style="font-size: 13.5px; font-weight: 600; color: #4A443D;">Pakovanje: 54 g</div>
+        </div>
+        <a href="#upit" style="margin-top: auto; padding: 13px; text-align: center; background: #2A2622; color: #FBF7F0; border-radius: 999px; font-size: 13.5px; font-weight: 700;" style-hover="background: #C8102E;">Pošaljite upit</a>
+      </div>
+      <div style="background: #F2EBE0; border-radius: 26px; padding: 16px; display: flex; flex-direction: column; gap: 12px;">
+        <img src="https://unijapak.rs/New/wp-content/uploads/2024/05/Caj_Rtanjski-caj_Mockup-scaled.jpg" alt="Rtanjski čaj 20 g" style="width: 100%; height: 200px; object-fit: cover; border-radius: 20px; display: block;">
+        <div style="display: grid; gap: 6px; padding: 0 8px;">
+          <div style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #6F665C;">Čajevi</div>
+          <h3 style="font-size: 18px;">Rtanjski čaj</h3>
+          <div style="font-size: 13.5px; font-weight: 600; color: #4A443D;">Pakovanje: 20 g</div>
+        </div>
+        <a href="#upit" style="margin-top: auto; padding: 13px; text-align: center; background: #2A2622; color: #FBF7F0; border-radius: 999px; font-size: 13.5px; font-weight: 700;" style-hover="background: #C8102E;">Pošaljite upit</a>
+      </div>
+      <div style="background: #F2EBE0; border-radius: 26px; padding: 16px; display: flex; flex-direction: column; gap: 12px;">
+        <img src="https://unijapak.rs/New/wp-content/uploads/2024/05/Unijapak_Paprika-mlevena_Mockup.jpg" alt="Aleva paprika 100 g" style="width: 100%; height: 200px; object-fit: cover; border-radius: 20px; display: block;">
+        <div style="display: grid; gap: 6px; padding: 0 8px;">
+          <div style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #6F665C;">Začini</div>
+          <h3 style="font-size: 18px;">Aleva paprika</h3>
+          <div style="font-size: 13.5px; font-weight: 600; color: #4A443D;">Pakovanje: 100 g</div>
+        </div>
+        <a href="#upit" style="margin-top: auto; padding: 13px; text-align: center; background: #2A2622; color: #FBF7F0; border-radius: 999px; font-size: 13.5px; font-weight: 700;" style-hover="background: #C8102E;">Pošaljite upit</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="saradnja" data-pad="true" data-screen-label="Zašto saradnja" style="padding: 0 40px 72px;">
+    <div style="background: #F2EBE0; border-radius: 32px; padding: 48px 44px;">
+      <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #C8102E; margin-bottom: 16px;">04 / Zašto saradnja</div>
+      <h2 style="font-size: 38px; line-height: 1.08; margin-bottom: 34px;">Zašto partneri biraju Unijapak</h2>
+      <div data-cols-2="true" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;">
+        <div style="background: #FBF7F0; border-radius: 22px; padding: 26px;">
+          <h3 style="font-size: 20px; margin-bottom: 8px;">36 godina iskustva</h3>
+          <p style="font-size: 14.5px; line-height: 1.6; color: #6F665C; margin: 0;">Od 1990. godine kontinuirano poslujemo u proizvodnji i pakovanju prehrambenih proizvoda.</p>
+        </div>
+        <div style="background: #FBF7F0; border-radius: 22px; padding: 26px;">
+          <h3 style="font-size: 20px; margin-bottom: 8px;">Širok asortiman</h3>
+          <p style="font-size: 14.5px; line-height: 1.6; color: #6F665C; margin: 0;">Preko 150 asortimanskih proizvoda u 9 kategorija: od začina i supa do čajeva i pudinga.</p>
+        </div>
+        <div style="background: #FBF7F0; border-radius: 22px; padding: 26px;">
+          <h3 style="font-size: 20px; margin-bottom: 8px;">Sopstvena proizvodnja</h3>
+          <p style="font-size: 14.5px; line-height: 1.6; color: #6F665C; margin: 0;">Pogon i prostorije na oko 3.000 m² u Nišu, sa oko 120 stalno zaposlenih.</p>
+        </div>
+        <div style="background: #FBF7F0; border-radius: 22px; padding: 26px;">
+          <h3 style="font-size: 20px; margin-bottom: 8px;">Potvrđen kvalitet</h3>
+          <p style="font-size: 14.5px; line-height: 1.6; color: #6F665C; margin: 0;">Nagrade Novosadskog sajma za začine i čajeve i priznanje najboljeg dobavljača 2016.</p>
+        </div>
+        <div style="background: #FBF7F0; border-radius: 22px; padding: 26px;">
+          <h3 style="font-size: 20px; margin-bottom: 8px;">Domaće i strano tržište</h3>
+          <p style="font-size: 14.5px; line-height: 1.6; color: #6F665C; margin: 0 0 10px;">Proizvode plasiramo na domaće i strano tržište.</p>
+          <div style="font-size: 12.5px; line-height: 1.5; color: #6F665C; padding: 10px 12px; border: 1px dashed #CFC3AE; border-radius: 14px;">PLACEHOLDER: navesti konkretna izvozna tržišta.</div>
+        </div>
+        <div style="background: #FBF7F0; border-radius: 22px; padding: 26px;">
+          <h3 style="font-size: 20px; margin-bottom: 8px;">Fleksibilna saradnja</h3>
+          <div style="font-size: 12.5px; line-height: 1.5; color: #6F665C; padding: 10px 12px; border: 1px dashed #CFC3AE; border-radius: 14px;">PLACEHOLDER: potvrditi rokove isporuke, minimalne količine, privatnu robnu marku i sertifikate (HACCP i sl.).</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proces" data-pad="true" data-screen-label="Proces saradnje" style="padding: 0 40px 72px;">
+    <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #C8102E; margin-bottom: 16px;">05 / Proces</div>
+    <h2 style="font-size: 38px; line-height: 1.08; margin-bottom: 38px;">Jednostavan proces saradnje</h2>
+    <div style="position: relative; padding-left: 7px;">
+      <div data-process-track="true" style="position: absolute; left: 0; top: 10px; width: 2px; height: 0; background: #E4DBCC; border-radius: 2px;">
+        <div data-process-fill="true" style="position: absolute; left: 0; right: 0; top: 0; height: 0%; background: #C8102E; border-radius: 2px; transition: height 0.25s linear;"></div>
+      </div>
+      <div style="display: grid;">
+        <div style="position: relative; padding: 0 0 40px 40px;">
+          <span data-step-dot="0" style="position: absolute; left: -12px; top: 4px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #E4DBCC; background: #FBF7F0; box-shadow: 0 0 0 5px #FBF7F0; transition: background 0.4s ease, border-color 0.4s ease;"></span>
+          <div data-step-num="0" style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #A99C8B; margin-bottom: 8px; transition: color 0.4s ease;">Korak 01</div>
+          <h3 style="font-size: 21px; margin-bottom: 8px;">Pošaljite upit</h3>
+          <p style="font-size: 15px; line-height: 1.6; color: #6F665C; margin: 0; max-width: 46ch;">Recite nam koje proizvode i količine vas interesuju.</p>
+        </div>
+        <div style="position: relative; padding: 0 0 40px 40px;">
+          <span data-step-dot="1" style="position: absolute; left: -12px; top: 4px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #E4DBCC; background: #FBF7F0; box-shadow: 0 0 0 5px #FBF7F0; transition: background 0.4s ease, border-color 0.4s ease;"></span>
+          <div data-step-num="1" style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #A99C8B; margin-bottom: 8px; transition: color 0.4s ease;">Korak 02</div>
+          <h3 style="font-size: 21px; margin-bottom: 8px;">Dobijate ponudu</h3>
+          <p style="font-size: 15px; line-height: 1.6; color: #6F665C; margin: 0; max-width: 46ch;">Pripremamo ponudu prema vašim potrebama i obimu narudžbine.</p>
+        </div>
+        <div style="position: relative; padding: 0 0 40px 40px;">
+          <span data-step-dot="2" style="position: absolute; left: -12px; top: 4px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #E4DBCC; background: #FBF7F0; box-shadow: 0 0 0 5px #FBF7F0; transition: background 0.4s ease, border-color 0.4s ease;"></span>
+          <div data-step-num="2" style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #A99C8B; margin-bottom: 8px; transition: color 0.4s ease;">Korak 03</div>
+          <h3 style="font-size: 21px; margin-bottom: 8px;">Dogovaramo saradnju</h3>
+          <p style="font-size: 15px; line-height: 1.6; color: #6F665C; margin: 0; max-width: 46ch;">Definišemo uslove, količine i isporuku.</p>
+        </div>
+        <div style="position: relative; padding: 0 0 0 40px;">
+          <span data-step-dot="3" style="position: absolute; left: -12px; top: 4px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #E4DBCC; background: #FBF7F0; box-shadow: 0 0 0 5px #FBF7F0; transition: background 0.4s ease, border-color 0.4s ease;"></span>
+          <div data-step-num="3" style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #A99C8B; margin-bottom: 8px; transition: color 0.4s ease;">Korak 04</div>
+          <h3 style="font-size: 21px; margin-bottom: 8px;">Realizacija narudžbine</h3>
+          <p style="font-size: 15px; line-height: 1.6; color: #6F665C; margin: 0; max-width: 46ch;">Organizujemo dalji proces saradnje i isporuku.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="partneri" data-pad="true" data-screen-label="Partneri" style="padding: 0 40px 72px;">
+    <div data-cols="true" style="display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 48px; align-items: start;">
+      <div>
+        <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #C8102E; margin-bottom: 16px;">06 / Partneri</div>
+        <h2 style="font-size: 38px; line-height: 1.08;">Sa kim gradimo saradnju</h2>
+        <div style="font-size: 12.5px; line-height: 1.5; color: #6F665C; padding: 12px 14px; border: 1px dashed #CFC3AE; border-radius: 16px; margin-top: 18px;">PLACEHOLDER: potvrditi listu tipova partnera. Sa sajta je potvrđeno samo ugostiteljstvo i hotelijerstvo (prvi kupci) i maloprodajni lanci (Gomex).</div>
+      </div>
+      <div data-cols-2="true" style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+        <div style="background: #F2EBE0; border-radius: 22px; padding: 26px;">
+          <h3 style="font-size: 19px; margin-bottom: 8px;">Maloprodajni lanci</h3>
+          <p style="font-size: 14.5px; line-height: 1.6; color: #6F665C; margin: 0;">Priznanje najboljeg dobavljača 2016. godine dobili smo od kompanije Gomex.</p>
+        </div>
+        <div style="background: #F2EBE0; border-radius: 22px; padding: 26px;">
+          <h3 style="font-size: 19px; margin-bottom: 8px;">HoReCa</h3>
+          <p style="font-size: 14.5px; line-height: 1.6; color: #6F665C; margin: 0;">Prvi proizvod kompanije bio je konzumni šećer za ugostiteljstvo i hotelijerstvo.</p>
+        </div>
+        <div style="background: #F2EBE0; border-radius: 22px; padding: 26px;">
+          <h3 style="font-size: 19px; margin-bottom: 8px;">Veleprodaja i distribucija</h3>
+          <div style="font-size: 12.5px; line-height: 1.5; color: #6F665C; padding: 10px 12px; border: 1px dashed #CFC3AE; border-radius: 14px;">PLACEHOLDER: 1-2 rečenice o uslovima saradnje sa veleprodajama i distributerima.</div>
+        </div>
+        <div style="background: #F2EBE0; border-radius: 22px; padding: 26px;">
+          <h3 style="font-size: 19px; margin-bottom: 8px;">Privatna robna marka</h3>
+          <div style="font-size: 12.5px; line-height: 1.5; color: #6F665C; padding: 10px 12px; border: 1px dashed #CFC3AE; border-radius: 14px;">PLACEHOLDER: obrisati ako firma ne radi private label; ako radi, opisati mogućnosti pakovanja.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-pad="true" data-screen-label="CTA" style="padding: 0 40px 72px;">
+    <div data-row="true" style="display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; background: #C8102E; color: #FBF7F0; border-radius: 32px; padding: 52px 48px;">
+      <div style="max-width: 580px;">
+        <h2 style="font-size: 40px; line-height: 1.05; margin-bottom: 14px;">Zainteresovani ste za saradnju?</h2>
+        <p style="font-size: 17px; line-height: 1.6; margin: 0; color: rgba(251,247,240,0.88);">Pošaljite nam informacije o proizvodima i količinama koje vas interesuju, a mi pripremamo ponudu prema obimu saradnje.</p>
+      </div>
+      <div data-cta-row="true" style="display: flex; flex-wrap: wrap; gap: 12px;">
+        <a href="#upit" style="display: flex; align-items: center; min-height: 54px; padding: 0 30px; background: #FBF7F0; color: #C8102E; border-radius: 999px; font-size: 15px; font-weight: 700;" style-hover="background: #2A2622; color: #FBF7F0;">Zatražite ponudu</a>
+        <a href="https://unijapak.rs/New/wp-content/uploads/2026/05/Katalog-Unijapak-2026.pdf" target="_blank" style="display: flex; align-items: center; min-height: 54px; padding: 0 30px; border: 1.5px solid rgba(251,247,240,0.6); color: #FBF7F0; border-radius: 999px; font-size: 15px; font-weight: 700;" style-hover="background: rgba(251,247,240,0.16);">Preuzmite katalog</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="upit" data-pad="true" data-screen-label="Forma za upit" style="padding: 0 40px 72px;">
+    <div data-cols="true" style="display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 40px; align-items: start;">
+      <div>
+        <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #C8102E; margin-bottom: 16px;">07 / Upit</div>
+        <h2 style="font-size: 36px; line-height: 1.08; margin-bottom: 16px;">Zatražite ponudu</h2>
+        <p style="font-size: 16px; line-height: 1.7; color: #6F665C; margin: 0 0 24px;">Popunite formu i naš tim će pripremiti ponudu prema vašim potrebama.</p>
+        <div style="display: grid; gap: 16px; padding: 28px; background: #F2EBE0; border-radius: 26px;">
+          <div>
+            <div style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #6F665C;">Telefoni</div>
+            <div style="font-size: 15px; line-height: 1.7; margin-top: 6px;">+381 18 236 367<br>+381 18 225 908<br>+381 18 223 496<br>+381 18 533 779<br>+381 18 222 527</div>
+          </div>
+          <div>
+            <div style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #6F665C;">Adresa</div>
+            <div style="font-size: 15px; line-height: 1.6; margin-top: 6px;">Bulevar Cara Konstantina 80-86, kompleks „EI Niš“, opština Medijana, Niš, Srbija</div>
+          </div>
+          <div>
+            <div style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #6F665C;">Radno vreme</div>
+            <div style="font-size: 15px; margin-top: 6px;">8-16h</div>
+          </div>
+          <div style="font-size: 12.5px; line-height: 1.5; color: #6F665C; padding: 10px 12px; border: 1px dashed #CFC3AE; border-radius: 14px;">PLACEHOLDER: e-mail adresa prodaje (na sajtu nije objavljena) i direktan kontakt komercijaliste.</div>
+        </div>
+      </div>
+
+      <form onSubmit="{{ onSubmit }}" style="background: #F7F2E9; border-radius: 28px; padding: 34px;">
+        <div data-cols-2="true" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <label style="display: grid; gap: 7px; font-size: 13px; font-weight: 700;">Ime i prezime *
+            <input type="text" required="{{ true }}" placeholder="npr. Marija Jovanović" style="padding: 14px 16px; border: 1px solid #E4DBCC; border-radius: 14px; font-size: 15px; background: #FBF7F0; color: #2A2622;">
+          </label>
+          <label style="display: grid; gap: 7px; font-size: 13px; font-weight: 700;">Naziv kompanije *
+            <input type="text" required="{{ true }}" placeholder="npr. Trgovina d.o.o." style="padding: 14px 16px; border: 1px solid #E4DBCC; border-radius: 14px; font-size: 15px; background: #FBF7F0; color: #2A2622;">
+          </label>
+          <label style="display: grid; gap: 7px; font-size: 13px; font-weight: 700;">E-mail *
+            <input type="email" required="{{ true }}" placeholder="ime@kompanija.rs" style="padding: 14px 16px; border: 1px solid #E4DBCC; border-radius: 14px; font-size: 15px; background: #FBF7F0; color: #2A2622;">
+          </label>
+          <label style="display: grid; gap: 7px; font-size: 13px; font-weight: 700;">Telefon
+            <input type="tel" placeholder="+381 …" style="padding: 14px 16px; border: 1px solid #E4DBCC; border-radius: 14px; font-size: 15px; background: #FBF7F0; color: #2A2622;">
+          </label>
+          <label style="display: grid; gap: 7px; font-size: 13px; font-weight: 700;">Grad / država
+            <input type="text" placeholder="npr. Niš, Srbija" style="padding: 14px 16px; border: 1px solid #E4DBCC; border-radius: 14px; font-size: 15px; background: #FBF7F0; color: #2A2622;">
+          </label>
+          <label style="display: grid; gap: 7px; font-size: 13px; font-weight: 700;">Tip partnera
+            <select style="padding: 14px 16px; border: 1px solid #E4DBCC; border-radius: 14px; font-size: 15px; background: #FBF7F0; color: #2A2622;">
+              <option>Maloprodaja</option>
+              <option>Veleprodaja</option>
+              <option>Distribucija</option>
+              <option>HoReCa</option>
+              <option>Ostalo</option>
+            </select>
+          </label>
+          <label style="display: grid; gap: 7px; font-size: 13px; font-weight: 700;">Okvirna količina
+            <input type="text" placeholder="npr. 500 kutija mesečno" style="padding: 14px 16px; border: 1px solid #E4DBCC; border-radius: 14px; font-size: 15px; background: #FBF7F0; color: #2A2622;">
+          </label>
+          <label style="display: grid; gap: 7px; font-size: 13px; font-weight: 700;">Željeni rok
+            <input type="text" placeholder="npr. u toku sledećeg meseca" style="padding: 14px 16px; border: 1px solid #E4DBCC; border-radius: 14px; font-size: 15px; background: #FBF7F0; color: #2A2622;">
+          </label>
+        </div>
+        <label style="display: grid; gap: 7px; font-size: 13px; font-weight: 700; margin-top: 16px;">Poruka
+          <textarea rows="4" placeholder="Konkretni proizvodi, gramaže, uslovi isporuke…" style="padding: 14px 16px; border: 1px solid #E4DBCC; border-radius: 16px; font-size: 15px; background: #FBF7F0; color: #2A2622; resize: vertical;"></textarea>
+        </label>
+        <div style="display: flex; align-items: center; gap: 18px; margin-top: 22px; flex-wrap: wrap;">
+          <button type="submit" style="min-height: 54px; padding: 0 32px; background: #C8102E; color: #FBF7F0; border: none; border-radius: 999px; font-size: 15px; font-weight: 700; cursor: pointer;" style-hover="background: #2A2622;">Pošaljite upit</button>
+          <span style="font-size: 13px; color: #6F665C;">{{ statusText }}</span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer data-pad="true" data-cols-2="true" style="display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 36px; padding: 52px 40px; background: #2A2622; color: #C9BFB1; border-radius: 32px 32px 0 0;">
+    <div>
+      <img src="assets/unijapak-logo-white.png" alt="Unijapak" style="height: 44px; width: auto; display: block; margin-bottom: 18px;">
+      <p style="font-size: 14px; line-height: 1.6; margin: 0;">„UNIJAPAK“ d.o.o. Niš, proizvodnja, pakovanje, unutrašnja i spoljna trgovina. Osnovano 1990. godine.</p>
+    </div>
+    <div style="display: grid; gap: 10px; align-content: start; font-size: 14px;">
+      <div style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #7E7466;">Sajt</div>
+      <a href="https://unijapak.rs/New/o-nama/" style="color: #C9BFB1;" style-hover="color: #FBF7F0;">O nama</a>
+      <a href="https://unijapak.rs/New/shop/" style="color: #C9BFB1;" style-hover="color: #FBF7F0;">Proizvodi</a>
+      <a href="https://unijapak.rs/New/informacije-o-proizvodu/" style="color: #C9BFB1;" style-hover="color: #FBF7F0;">Informacije o proizvodu</a>
+      <a href="https://unijapak.rs/New/wp-content/uploads/2026/05/Katalog-Unijapak-2026.pdf" target="_blank" style="color: #C9BFB1;" style-hover="color: #FBF7F0;">Katalog 2026</a>
+      <a href="https://unijapak.rs/New/kontakt/" style="color: #C9BFB1;" style-hover="color: #FBF7F0;">Kontakt</a>
+    </div>
+    <div style="display: grid; gap: 10px; align-content: start; font-size: 14px;">
+      <div style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #7E7466;">Kontakt</div>
+      <div style="line-height: 1.7;">+381 18 236 367<br>+381 18 225 908<br>+381 18 223 496</div>
+      <div style="font-size: 12px; line-height: 1.5; color: #6F665C; padding: 9px 11px; border: 1px dashed #4E463D; border-radius: 12px;">PLACEHOLDER: e-mail</div>
+    </div>
+    <div style="display: grid; gap: 10px; align-content: start; font-size: 14px;">
+      <div style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #7E7466;">Adresa</div>
+      <div style="line-height: 1.6;">Bulevar Cara Konstantina 80-86<br>kompleks „EI Niš“, Medijana<br>18000 Niš, Srbija</div>
+      <div>Radno vreme: 8-16h</div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { sent: false, menuOpen: false, newOpen: false };
+
+  componentDidMount() {
+    const tick = () => {
+      this._raf = null;
+      const section = document.getElementById('proces');
+      const outer = section && section.querySelector('[data-process-track]');
+      const fill = section && section.querySelector('[data-process-fill]');
+      if (!section || !outer || !fill) return;
+      const dots = section.querySelectorAll('[data-step-dot]');
+      const last = dots[dots.length - 1];
+      if (last) {
+        const h = last.getBoundingClientRect().top + last.offsetHeight / 2 - outer.getBoundingClientRect().top;
+        if (h > 0) outer.style.height = Math.round(h) + 'px';
+      }
+      const r = section.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const p = Math.max(0, Math.min(1, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+      fill.style.height = (p * 100).toFixed(1) + '%';
+      const nums = section.querySelectorAll('[data-step-num]');
+      dots.forEach((dot, i) => {
+        const on = p >= (i + 0.35) / dots.length;
+        dot.style.background = on ? '#C8102E' : '#FBF7F0';
+        dot.style.borderColor = on ? '#C8102E' : '#E4DBCC';
+        if (nums[i]) nums[i].style.color = on ? '#C8102E' : '#A99C8B';
+      });
+    };
+    this._onScroll = () => { if (!this._raf) this._raf = requestAnimationFrame(tick); };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    window.addEventListener('resize', this._onScroll);
+    tick();
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this._onScroll);
+    window.removeEventListener('resize', this._onScroll);
+    if (this._raf) cancelAnimationFrame(this._raf);
+  }
+
+  renderVals() {
+    return {
+      menuOpen: this.state.menuOpen ? "true" : "false",
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      newOpen: this.state.newOpen ? "true" : "false",
+      openNew: () => this.setState({ newOpen: true }),
+      closeNew: (e) => { if (e && e.target !== e.currentTarget && e.currentTarget.tagName === 'DIV') return; this.setState({ newOpen: false }); },
+      statusText: this.state.sent ? "Upit je poslat (demo, forma nije povezana sa serverom)." : "Odgovaramo u toku radnog dana, 8-16h.",
+      onSubmit: (e) => { e.preventDefault(); this.setState({ sent: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>
